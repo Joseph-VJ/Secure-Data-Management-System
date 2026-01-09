@@ -31,12 +31,17 @@ try:
     csrf_match = re.search(r'name="csrf_token".*?value="([^"]+)"', response.text)
     
     if csrf_match:
-        csrf_token = csrf_match.group(1)
-        print(f"✓ CSRF token extracted: {csrf_token[:20]}...")
-        
         # Attempt login
         session = requests.Session()
-        session.get('http://localhost:5000/login')  # Get cookies
+        response = session.get('http://localhost:5000/login')  # Get cookies and new token
+
+        csrf_match = re.search(r'name="csrf_token".*?value="([^"]+)"', response.text)
+        if not csrf_match:
+            print("✗ Could not extract CSRF token from session request")
+            exit(1)
+
+        csrf_token = csrf_match.group(1)
+        print(f"✓ CSRF token extracted: {csrf_token[:20]}...")
         
         login_data = {
             'email': 'admin@cybershield.local',
