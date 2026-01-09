@@ -361,3 +361,96 @@
 2026-01-09 16:19:15,920 - werkzeug - INFO -  * Restarting with stat
 2026-01-09 16:19:17,184 - werkzeug - WARNING -  * Debugger is active!
 2026-01-09 16:19:17,190 - werkzeug - INFO -  * Debugger PIN: 393-448-967
+2026-01-09 16:23:25,284 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.101:5000
+2026-01-09 16:23:25,285 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 16:23:25,286 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 16:23:26,331 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 16:23:26,335 - werkzeug - INFO -  * Debugger PIN: 743-757-653
+2026-01-09 16:23:56,957 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:56] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:23:57,047 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:57] "GET /static/css/modern-theme.css?v=6 HTTP/1.1" 200 -
+2026-01-09 16:23:57,785 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:57] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:23:57,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:57] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:23:57,821 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:57] "GET /static/js/main.js HTTP/1.1" 200 -
+2026-01-09 16:23:57,828 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:57] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-01-09 16:23:58,505 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:58] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:23:58,533 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:58] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:23:58,533 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:58] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:23:58,534 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:23:58] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:01,810 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:01] "GET /file-scanner HTTP/1.1" 200 -
+2026-01-09 16:24:01,853 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:01] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:01,855 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:01] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:01,856 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:01] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:02,435 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:02] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:24:02,480 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:02] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:02,482 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:02] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:02,484 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:02] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:03,017 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "GET /threat-log HTTP/1.1" 200 -
+2026-01-09 16:24:03,059 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:03,062 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:03,063 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:03,544 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "GET /user-activity HTTP/1.1" 200 -
+2026-01-09 16:24:03,589 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:03,591 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:03,593 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:03] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:04,056 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "GET /vulnerabilities-demo HTTP/1.1" 200 -
+2026-01-09 16:24:04,098 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:04,100 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:04,101 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:04,906 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "GET /user-activity HTTP/1.1" 200 -
+2026-01-09 16:24:04,948 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:04,950 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:04,951 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:04] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:05,525 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:05] "GET /threat-log HTTP/1.1" 200 -
+2026-01-09 16:24:05,565 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:05,566 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:05] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:05,568 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:05] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:06,351 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:06] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:24:06,393 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:06] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:06,396 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:06] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:06,397 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:06] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:09,483 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:09] "GET /file-scanner HTTP/1.1" 200 -
+2026-01-09 16:24:09,525 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:09] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:09,528 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:09] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:09,529 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:09] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:10,230 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:10] "[32mGET /dashboard HTTP/1.1[0m" 302 -
+2026-01-09 16:24:10,258 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:10] "GET /admin/dashboard HTTP/1.1" 200 -
+2026-01-09 16:24:10,303 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:10] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:10,303 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:10] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:10,304 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:10] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:15,243 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "GET /user-activity HTTP/1.1" 200 -
+2026-01-09 16:24:15,288 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:15,291 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:15,292 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:15,899 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "GET /vulnerabilities-demo HTTP/1.1" 200 -
+2026-01-09 16:24:15,944 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:15,947 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:15,947 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:15] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:21,856 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:21] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:24:21,898 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:21] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:21,901 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:21] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:21,901 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:21] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:35,423 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:35] "[32mPOST /encrypt-file HTTP/1.1[0m" 302 -
+2026-01-09 16:24:35,430 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:35] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:24:35,470 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:35] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:35,471 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:35] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:35,472 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:35] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:24:52,318 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:52] "[32mPOST /encrypt-file HTTP/1.1[0m" 302 -
+2026-01-09 16:24:52,335 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:52] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:24:52,388 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:52] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:24:52,399 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:52] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:24:52,409 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:24:52] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:25:22,644 - CyberShield - INFO - Pre-encryption scan for: Capture1.PNG
+2026-01-09 16:25:22,645 - CyberShield - WARNING - VirusTotal API key not configured
+2026-01-09 16:25:22,645 - CyberShield - INFO - Encrypting file: Capture1.PNG (65536 bytes)
+2026-01-09 16:25:22,697 - CyberShield - INFO - File encrypted successfully: 1_Capture1.PNG (1 chunks)
+2026-01-09 16:25:22,709 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:25:22] "[32mPOST /encrypt-file HTTP/1.1[0m" 302 -
+2026-01-09 16:25:22,716 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:25:22] "GET /secure-vault HTTP/1.1" 200 -
+2026-01-09 16:25:22,756 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:25:22] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-09 16:25:22,757 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:25:22] "[36mGET /static/css/modern-theme.css?v=6 HTTP/1.1[0m" 304 -
+2026-01-09 16:25:22,757 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:25:22] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-01-09 16:25:30,609 - CyberShield - INFO - Decrypting file: Capture1.PNG
+2026-01-09 16:25:30,642 - CyberShield - INFO - File decrypted successfully: 1_1767936322.645407_Capture1.PNG.enc
+2026-01-09 16:25:30,665 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 16:25:30] "POST /decrypt-file/1 HTTP/1.1" 200 -
