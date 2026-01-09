@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Log - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-exclamation-triangle"></i> Threat Detection Log</h1>
+        <p class="subtitle">History of all file scans and detected threats</p>
+    </div>
+    
+    {% if threats %}
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>File Hash (SHA-256)</th>
+                        <th>Size</th>
+                        <th>Threat Level</th>
+                        <th>Detection Ratio</th>
+                        <th>Scan Date</th>
+                        <th>User</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for threat in threats %}
+                    <tr class="threat-row-{{ threat.threat_level }}">
+                        <td>
+                            <i class="fas fa-file"></i> 
+                            <strong>{{ threat.filename }}</strong>
+                        </td>
+                        <td><code>{{ threat.file_hash[:16] }}...</code></td>
+                        <td>{{ (threat.file_size / (1024 * 1024))|round(2) }} MB</td>
+                        <td>
+                            <span class="badge badge-{{ 'danger' if threat.threat_level == 'malicious' else 'warning' if threat.threat_level == 'suspicious' else 'success' }}">
+                                <i class="fas fa-{% if threat.threat_level == 'malicious' %}skull-crossbones{% elif threat.threat_level == 'suspicious' %}exclamation-triangle{% else %}check-circle{% endif %}"></i>
+                                {{ threat.threat_level.upper() }}
+                            </span>
+                        </td>
+                        <td><strong>{{ threat.detection_ratio }}</strong></td>
+                        <td>{{ threat.scan_date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>
+                            {% if current_user.is_admin() %}
+                            {{ threat.user.username }}
+                            {% else %}
+                            You
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Summary Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card stat-danger">
+            <div class="stat-icon">
+                <i class="fas fa-skull-crossbones"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ threats|selectattr('threat_level', 'equalto', 'malicious')|list|length }}</h3>
+                <p>Malicious Files</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-warning">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ threats|selectattr('threat_level', 'equalto', 'suspicious')|list|length }}</h3>
+                <p>Suspicious Files</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ threats|selectattr('threat_level', 'equalto', 'safe')|list|length }}</h3>
+                <p>Safe Files</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-info">
+            <div class="stat-icon">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ threats|length }}</h3>
+                <p>Total Scans</p>
+            </div>
+        </div>
+    </div>
+    
+    {% else %}
+    <div class="card">
+        <p class="no-data"><i class="fas fa-info-circle"></i> No threat scans recorded yet. Visit the File Scanner to scan files.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

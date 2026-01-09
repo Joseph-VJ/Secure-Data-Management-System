@@ -1,0 +1,404 @@
+{% extends "base.html" %}
+
+{% block title %}Vulnerabilities Demo - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-bug"></i> Security Vulnerabilities Demo</h1>
+        <p class="subtitle">Interactive demonstrations of common web vulnerabilities and their mitigations</p>
+    </div>
+    
+    <!-- Real-time Input Validation Demo -->
+    <div class="card">
+        <h2><i class="fas fa-shield-alt"></i> Real-Time Input Validation</h2>
+        <p>Type in the input fields below to see real-time validation detecting potential attack patterns.</p>
+        
+        <!-- Quick Test Examples -->
+        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-md); border-left: 3px solid var(--color-primary);">
+            <h4 style="margin-bottom: 0.75rem; color: var(--color-primary);"><i class="fas fa-flask"></i> Quick Test Examples - Click to Try:</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button class="btn btn-secondary btn-sm test-example" data-payload="<script>alert('XSS Attack!')</script>">
+                    <i class="fas fa-code"></i> XSS Script
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="<img src=x onerror='alert(document.cookie)'>">
+                    <i class="fas fa-image"></i> Image XSS
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="' OR '1'='1">
+                    <i class="fas fa-database"></i> SQL Injection
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="'; DROP TABLE users; --">
+                    <i class="fas fa-skull-crossbones"></i> SQL Drop Table
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="admin'--">
+                    <i class="fas fa-user-secret"></i> SQL Bypass
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="../../../etc/passwd">
+                    <i class="fas fa-folder-open"></i> Path Traversal
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="<iframe src='http://malicious-site.com'></iframe>">
+                    <i class="fas fa-window-maximize"></i> Iframe Injection
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="javascript:void(document.cookie='stolen')">
+                    <i class="fas fa-terminal"></i> JavaScript URI
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="; ls -la; cat /etc/passwd">
+                    <i class="fas fa-terminal"></i> Command Injection
+                </button>
+                <button class="btn btn-secondary btn-sm test-example" data-payload="<svg onload=alert('XSS')>">
+                    <i class="fas fa-shapes"></i> SVG XSS
+                </button>
+            </div>
+        </div>
+        
+        <div class="demo-row">
+            <!-- Vulnerable Input -->
+            <div class="demo-column">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 class="demo-label vulnerable-label" style="margin-bottom: 0;">
+                        <i class="fas fa-times-circle"></i> Vulnerable (No Validation)
+                    </h3>
+                    <button id="runVulnerableBtn" class="btn btn-danger btn-sm">
+                        <i class="fas fa-play"></i> Run
+                    </button>
+                </div>
+                <textarea id="vulnerableInput" class="form-control" rows="4" placeholder="Try entering: <script>alert('XSS')</script>"></textarea>
+                <div class="demo-output">
+                    <strong>Output (Raw HTML):</strong>
+                    <div id="vulnerableOutput" class="output-box vulnerable-output"></div>
+                </div>
+                <p class="demo-explanation">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    This input accepts ANY content and renders it directly, making it vulnerable to XSS attacks.
+                </p>
+            </div>
+            
+            <!-- Secure Input -->
+            <div class="demo-column">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 class="demo-label secure-label" style="margin-bottom: 0;">
+                        <i class="fas fa-check-circle"></i> Secure (With Validation)
+                    </h3>
+                    <button id="runSecureBtn" class="btn btn-success btn-sm">
+                        <i class="fas fa-play"></i> Run
+                    </button>
+                </div>
+                <textarea id="secureInput" class="form-control" rows="4" placeholder="Try the same input here..."></textarea>
+                <div id="validationWarnings" class="validation-warnings"></div>
+                <div class="demo-output">
+                    <strong>Output (Sanitized):</strong>
+                    <div id="secureOutput" class="output-box secure-output"></div>
+                </div>
+                <p class="demo-explanation">
+                    <i class="fas fa-check-circle"></i> 
+                    This input validates and sanitizes content in real-time, blocking malicious patterns.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- XSS Demo -->
+    <div class="card">
+        <h2><i class="fas fa-code"></i> Cross-Site Scripting (XSS) Prevention</h2>
+        
+        <div class="vulnerability-info">
+            <h3>What is XSS?</h3>
+            <p>XSS attacks inject malicious scripts into web pages. These scripts can steal cookies, session tokens, or redirect users to malicious sites.</p>
+            
+            <h4>Common XSS Patterns:</h4>
+            <div class="code-examples">
+                <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code>
+                <code>&lt;img src=x onerror="alert('XSS')"&gt;</code>
+                <code>javascript:alert('XSS')</code>
+                <code>&lt;iframe src="malicious-site.com"&gt;</code>
+                <code>&lt;svg onload="alert('XSS')"&gt;</code>
+                <code>&lt;body onload="maliciousCode()"&gt;</code>
+                <code>&lt;input onfocus="alert('XSS')" autofocus&gt;</code>
+                <code>&lt;select onfocus="alert('XSS')" autofocus&gt;</code>
+            </div>
+            
+            <h4>Real-World Impact:</h4>
+            <ul>
+                <li><strong>Session Hijacking</strong> - Steal user session cookies and authentication tokens</li>
+                <li><strong>Credential Theft</strong> - Capture usernames, passwords, credit card numbers</li>
+                <li><strong>Defacement</strong> - Modify page content to spread misinformation</li>
+                <li><strong>Phishing</strong> - Redirect users to fake login pages</li>
+                <li><strong>Keylogging</strong> - Record every keystroke on the page</li>
+                <li><strong>Cryptomining</strong> - Use visitor's CPU to mine cryptocurrency</li>
+            </ul>
+            
+            <h4>Our Mitigations:</h4>
+            <ul>
+                <li><strong>Input sanitization</strong> - Remove dangerous HTML tags and JavaScript using Bleach library</li>
+                <li><strong>Content Security Policy (CSP)</strong> - Browser-level protection restricting script sources</li>
+                <li><strong>Output encoding</strong> - Escape special characters like &lt;, &gt;, &amp;, ", '</li>
+                <li><strong>Real-time validation</strong> - Instant feedback on suspicious input patterns</li>
+                <li><strong>HTTPOnly cookies</strong> - Prevent JavaScript access to session cookies</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- SQL Injection Demo -->
+    <div class="card">
+        <h2><i class="fas fa-database"></i> SQL Injection Prevention</h2>
+        
+        <div class="vulnerability-info">
+            <h3>What is SQL Injection?</h3>
+            <p>SQL injection attacks insert malicious SQL code into queries, potentially exposing or modifying database data.</p>
+            
+            <h4>Common SQL Injection Patterns:</h4>
+            <div class="code-examples">
+                <code>' OR '1'='1</code>
+                <code>'; DROP TABLE users; --</code>
+                <code>admin'--</code>
+                <code>1' UNION SELECT * FROM users--</code>
+                <code>' OR 1=1 LIMIT 1; --</code>
+                <code>1'; UPDATE users SET password='hacked'; --</code>
+                <code>' AND password LIKE '%</code>
+                <code>1' ORDER BY 10--</code>
+            </div>
+            
+            <h4>Attack Techniques:</h4>
+            <ul>
+                <li><strong>Authentication Bypass</strong> - Login without valid credentials using OR conditions</li>
+                <li><strong>Data Extraction</strong> - UNION attacks to retrieve data from other tables</li>
+                <li><strong>Data Modification</strong> - UPDATE/DELETE statements to alter/destroy data</li>
+                <li><strong>Privilege Escalation</strong> - Grant admin rights to attacker account</li>
+                <li><strong>Blind SQL Injection</strong> - Extract data based on boolean responses</li>
+                <li><strong>Time-based Injection</strong> - Use SLEEP() commands to infer data</li>
+            </ul>
+            
+            <h4>Our Mitigations:</h4>
+            <ul>
+                <li><strong>Parameterized queries</strong> - SQLAlchemy ORM prevents injection by separating code from data</li>
+                <li><strong>Input validation</strong> - Detect SQL keywords and dangerous patterns in real-time</li>
+                <li><strong>Least privilege</strong> - Database user has minimal permissions (no DROP, ALTER)</li>
+                <li><strong>Error handling</strong> - Generic error messages prevent information leakage</li>
+                <li><strong>Prepared statements</strong> - Pre-compiled SQL with placeholder values</li>
+                <li><strong>Stored procedures</strong> - Encapsulate queries to limit attack surface</li>
+            </ul>
+            
+            <div class="code-comparison">
+                <div class="code-block vulnerable">
+                    <h4><i class="fas fa-times"></i> Vulnerable Code</h4>
+                    <pre>query = "SELECT * FROM users WHERE email = '" + user_input + "'"
+db.execute(query)  # DANGEROUS!</pre>
+                </div>
+                
+                <div class="code-block secure">
+                    <h4><i class="fas fa-check"></i> Secure Code</h4>
+                    <pre>user = User.query.filter_by(email=user_input).first()
+# SQLAlchemy parameterizes automatically</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CSRF Protection -->
+    <div class="card">
+        <h2><i class="fas fa-user-secret"></i> CSRF (Cross-Site Request Forgery) Protection</h2>
+        
+        <div class="vulnerability-info">
+            <h3>What is CSRF?</h3>
+            <p>CSRF attacks trick users into performing unwanted actions on a web application where they're authenticated.</p>
+            
+            <h4>Our Mitigations:</h4>
+            <ul>
+                <li><strong>CSRF tokens</strong> - Every form includes a unique, unpredictable token</li>
+                <li><strong>SameSite cookies</strong> - Prevent cookies from being sent with cross-site requests</li>
+                <li><strong>Double-submit cookies</strong> - Validate token matches cookie</li>
+                <li><strong>Flask-WTF integration</strong> - Automatic CSRF protection on all forms</li>
+            </ul>
+            
+            <div class="demo-token">
+                <h4>Current CSRF Token:</h4>
+                <code>{{ form.csrf_token._value() }}</code>
+                <p><i class="fas fa-info-circle"></i> This token is unique to your session and changes regularly.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Password Security -->
+    <div class="card">
+        <h2><i class="fas fa-key"></i> Password Security Best Practices</h2>
+        
+        <div class="vulnerability-info">
+            <h3>Secure Password Handling</h3>
+            <ul>
+                <li><strong>Never store plain text</strong> - Always hash passwords</li>
+                <li><strong>Use strong hashing</strong> - PBKDF2 with 100,000+ iterations</li>
+                <li><strong>Salt every password</strong> - Prevent rainbow table attacks</li>
+                <li><strong>Enforce complexity</strong> - Minimum 8 chars, mixed case, numbers, symbols</li>
+                <li><strong>Limit login attempts</strong> - Prevent brute force attacks</li>
+            </ul>
+            
+            <div class="code-comparison">
+                <div class="code-block vulnerable">
+                    <h4><i class="fas fa-times"></i> NEVER Do This</h4>
+                    <pre>user.password = password  # Stored in plain text!
+if user.password == input_password:  # Direct comparison</pre>
+                </div>
+                
+                <div class="code-block secure">
+                    <h4><i class="fas fa-check"></i> Secure Implementation</h4>
+                    <pre>user.password_hash = generate_password_hash(password)
+if check_password_hash(user.password_hash, input_password):</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- File Upload Security -->
+    <div class="card">
+        <h2><i class="fas fa-file-upload"></i> Secure File Upload Handling</h2>
+        
+        <div class="vulnerability-info">
+            <h3>File Upload Risks</h3>
+            <ul>
+                <li><strong>Malware uploads</strong> - Files containing viruses or trojans</li>
+                <li><strong>Path traversal</strong> - Filenames like "../../../etc/passwd"</li>
+                <li><strong>Executable uploads</strong> - PHP, ASP files that could run on server</li>
+                <li><strong>DoS via large files</strong> - Filling up disk space</li>
+            </ul>
+            
+            <h4>Our Mitigations:</h4>
+            <ul>
+                <li><strong>VirusTotal scanning</strong> - Check files with 70+ antivirus engines</li>
+                <li><strong>Filename sanitization</strong> - Remove path traversal characters</li>
+                <li><strong>File size limits</strong> - Maximum 300MB per file</li>
+                <li><strong>Separate storage</strong> - Files stored outside web root</li>
+                <li><strong>Encrypted storage</strong> - AES-256 encryption for sensitive files</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+// Real-time validation demo
+const vulnerableInput = document.getElementById('vulnerableInput');
+const secureInput = document.getElementById('secureInput');
+const vulnerableOutput = document.getElementById('vulnerableOutput');
+const secureOutput = document.getElementById('secureOutput');
+const validationWarnings = document.getElementById('validationWarnings');
+const runVulnerableBtn = document.getElementById('runVulnerableBtn');
+const runSecureBtn = document.getElementById('runSecureBtn');
+
+// Function to execute vulnerable demo
+function runVulnerable() {
+    // DANGEROUS: Direct HTML injection
+    vulnerableOutput.innerHTML = vulnerableInput.value;
+}
+
+// Function to execute secure validation
+function runSecure(input) {
+    if (!input) {
+        secureOutput.textContent = '';
+        validationWarnings.innerHTML = '';
+        secureInput.classList.remove('input-warning');
+        return;
+    }
+
+    // Show loading state
+    validationWarnings.innerHTML = `
+        <div class="alert alert-info">
+            <i class="fas fa-spinner fa-spin"></i>
+            Validating input...
+        </div>
+    `;
+
+    // Send to server for validation
+    fetch('/api/validate-input', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ input: input })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Server error: ' + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Display sanitized output
+        secureOutput.textContent = data.sanitized;
+        
+        // Display warnings
+        if (!data.safe && data.warnings.length > 0) {
+            secureInput.classList.add('input-warning');
+            validationWarnings.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Security Warning:</strong>
+                    <ul>
+                        ${data.warnings.map(w => `<li>${w}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        } else {
+            secureInput.classList.remove('input-warning');
+            validationWarnings.innerHTML = `
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    Input appears safe
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        console.error('Validation error:', error);
+        validationWarnings.innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                <strong>Error:</strong> ${error.message}. Make sure you're logged in.
+            </div>
+        `;
+    });
+}
+
+// Vulnerable input events
+vulnerableInput.addEventListener('input', (e) => {
+    // Still support real-time
+    runVulnerable();
+});
+
+runVulnerableBtn.addEventListener('click', () => {
+    runVulnerable();
+});
+
+// Secure input events
+let validationTimeout;
+secureInput.addEventListener('input', (e) => {
+    const input = e.target.value;
+    
+    // Clear previous timeout
+    clearTimeout(validationTimeout);
+    
+    // Debounce validation requests
+    validationTimeout = setTimeout(() => {
+        runSecure(input);
+    }, 300);
+});
+
+runSecureBtn.addEventListener('click', () => {
+    clearTimeout(validationTimeout);
+    runSecure(secureInput.value);
+});
+
+// Quick test example buttons
+document.querySelectorAll('.test-example').forEach(button => {
+    button.addEventListener('click', () => {
+        const payload = button.getAttribute('data-payload');
+        // Fill both inputs
+        vulnerableInput.value = payload;
+        secureInput.value = payload;
+        // Run vulnerable side immediately
+        runVulnerable();
+        // Run secure side with validation
+        clearTimeout(validationTimeout);
+        runSecure(payload);
+    });
+});
+</script>
+{% endblock %}

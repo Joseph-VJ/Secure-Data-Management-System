@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Register - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="fas fa-user-plus fa-3x"></i>
+            <h1>Create Your Account</h1>
+            <p>Join CyberShield Pro Security Platform</p>
+        </div>
+        
+        <form method="POST" class="auth-form" id="registrationForm">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                <label for="username">
+                    <i class="fas fa-user"></i> Username
+                </label>
+                {{ form.username(class="form-control", placeholder="Choose a username") }}
+                {% if form.username.errors %}
+                    <span class="error">{{ form.username.errors[0] }}</span>
+                {% endif %}
+                <small class="form-text">Letters, numbers, and underscores only</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i> Email Address
+                </label>
+                {{ form.email(class="form-control", placeholder="Enter your email") }}
+                {% if form.email.errors %}
+                    <span class="error">{{ form.email.errors[0] }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="full_name">
+                    <i class="fas fa-id-card"></i> Full Name
+                </label>
+                {{ form.full_name(class="form-control", placeholder="Enter your full name") }}
+                {% if form.full_name.errors %}
+                    <span class="error">{{ form.full_name.errors[0] }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i> Password
+                </label>
+                {{ form.password(class="form-control", placeholder="Create a strong password", id="password") }}
+                {% if form.password.errors %}
+                    <span class="error">{{ form.password.errors[0] }}</span>
+                {% endif %}
+                <div class="password-strength" id="passwordStrength"></div>
+                <small class="form-text">
+                    <i class="fas fa-shield-alt"></i> Password must contain:
+                    <ul class="password-requirements">
+                        <li id="req-length">At least 8 characters</li>
+                        <li id="req-upper">One uppercase letter</li>
+                        <li id="req-lower">One lowercase letter</li>
+                        <li id="req-digit">One digit</li>
+                        <li id="req-special">One special character (!@#$%^&*...)</li>
+                    </ul>
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirm_password">
+                    <i class="fas fa-lock"></i> Confirm Password
+                </label>
+                {{ form.confirm_password(class="form-control", placeholder="Re-enter your password") }}
+                {% if form.confirm_password.errors %}
+                    <span class="error">{{ form.confirm_password.errors[0] }}</span>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-user-plus"></i> Register
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('main.login') }}">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Real-time password strength indicator
+document.getElementById('password').addEventListener('input', function(e) {
+    const password = e.target.value;
+    const strengthDiv = document.getElementById('passwordStrength');
+    
+    let strength = 0;
+    const requirements = {
+        'req-length': password.length >= 8,
+        'req-upper': /[A-Z]/.test(password),
+        'req-lower': /[a-z]/.test(password),
+        'req-digit': /\d/.test(password),
+        'req-special': /[!@#$%^&*(),.?":{}|<>]/.test(password)
+    };
+    
+    // Update requirement indicators
+    for (const [id, met] of Object.entries(requirements)) {
+        const element = document.getElementById(id);
+        if (met) {
+            element.classList.add('met');
+            strength++;
+        } else {
+            element.classList.remove('met');
+        }
+    }
+    
+    // Update strength bar
+    const strengthText = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+    const strengthClass = ['', 'weak', 'fair', 'good', 'strong', 'very-strong'];
+    
+    strengthDiv.className = 'password-strength ' + strengthClass[strength];
+    strengthDiv.textContent = strengthText[strength];
+});
+</script>
+{% endblock %}

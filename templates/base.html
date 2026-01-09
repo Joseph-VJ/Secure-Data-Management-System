@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}CyberShield Pro{% endblock %}</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-theme.css') }}?v=6">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    {% if current_user.is_authenticated %}
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CyberShield Pro</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('main.dashboard') }}" class="nav-link"><i class="fas fa-dashboard"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('main.file_scanner') }}" class="nav-link"><i class="fas fa-virus"></i> File Scanner</a></li>
+                <li><a href="{{ url_for('main.secure_vault') }}" class="nav-link"><i class="fas fa-lock"></i> Secure Vault</a></li>
+                <li><a href="{{ url_for('main.threat_log') }}" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Threat Log</a></li>
+                <li><a href="{{ url_for('main.user_activity') }}" class="nav-link"><i class="fas fa-history"></i> Activity</a></li>
+                <li><a href="{{ url_for('main.vulnerabilities_demo') }}" class="nav-link"><i class="fas fa-bug"></i> Demo</a></li>
+                
+                {% if current_user.is_admin() %}
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle"><i class="fas fa-user-shield"></i> Admin</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('main.admin_dashboard') }}"><i class="fas fa-chart-line"></i> Admin Dashboard</a></li>
+                        <li><a href="{{ url_for('main.admin_users') }}"><i class="fas fa-users"></i> Manage Users</a></li>
+                        <li><a href="{{ url_for('main.admin_backup') }}"><i class="fas fa-download"></i> Backup System</a></li>
+                    </ul>
+                </li>
+                {% endif %}
+                
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <i class="fas fa-user-circle"></i> {{ current_user.username }}
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><span class="dropdown-header">{{ current_user.email }}</span></li>
+                        <li><a href="{{ url_for('main.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    {% endif %}
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% elif category == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                <span>{{ message }}</span>
+                <button class="close-alert" onclick="this.parentElement.remove()">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CyberShield Pro - Advanced Web Security Demonstration Platform</p>
+            <p class="footer-subtitle">Educational Project | Built with Flask, Python & Modern Web Technologies</p>
+        </div>
+    </footer>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

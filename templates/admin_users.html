@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-users"></i> User Management</h1>
+        <p class="subtitle">Manage user accounts and permissions</p>
+    </div>
+    
+    <!-- User Management Form -->
+    <div class="card">
+        <h2><i class="fas fa-user-cog"></i> Manage User Account</h2>
+        
+        <form method="POST" action="{{ url_for('main.manage_user') }}">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="user_id">
+                        <i class="fas fa-user"></i> Select User
+                    </label>
+                    {{ form.user_id(class="form-control") }}
+                </div>
+                
+                <div class="form-group">
+                    <label for="action">
+                        <i class="fas fa-tasks"></i> Action
+                    </label>
+                    {{ form.action(class="form-control") }}
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" onclick="return confirm('Are you sure you want to perform this action?')">
+                <i class="fas fa-check"></i> Execute Action
+            </button>
+        </form>
+        
+        <div class="alert alert-warning" style="margin-top: 20px;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Warning:</strong> User management actions are permanent and logged in the audit trail.
+        </div>
+    </div>
+    
+    <!-- Users Table -->
+    <div class="card">
+        <h2><i class="fas fa-list"></i> All Users ({{ users|length }})</h2>
+        
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Full Name</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Last Login</th>
+                        <th>Files</th>
+                        <th>Scans</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr class="{{ 'admin-row' if user.role and user.role.name == 'admin' else '' }}">
+                        <td>{{ user.id }}</td>
+                        <td>
+                            <i class="fas fa-user{{ '-shield' if user.role and user.role.name == 'admin' else '' }}"></i> 
+                            <strong>{{ user.username }}</strong>
+                            {% if user.id == current_user.id %}
+                            <span class="badge badge-info">You</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.full_name }}</td>
+                        <td>
+                            <span class="badge badge-{{ 'danger' if user.role and user.role.name == 'admin' else 'info' }}">
+                                {{ user.role.name.upper() if user.role else 'N/A' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-{{ 'success' if user.is_active else 'secondary' }}">
+                                {{ 'Active' if user.is_active else 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'N/A' }}</td>
+                        <td>{{ user.last_login.strftime('%Y-%m-%d %H:%M') if user.last_login else 'Never' }}</td>
+                        <td>{{ user.encrypted_files.count() }}</td>
+                        <td>{{ user.threat_detections.count() }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- User Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card stat-primary">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ users|length }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-danger">
+            <div class="stat-icon">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ users|selectattr('role.name', 'equalto', 'admin')|list|length }}</h3>
+                <p>Administrators</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ users|selectattr('is_active', 'equalto', true)|list|length }}</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-warning">
+            <div class="stat-icon">
+                <i class="fas fa-user-times"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ users|selectattr('is_active', 'equalto', false)|list|length }}</h3>
+                <p>Inactive Users</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

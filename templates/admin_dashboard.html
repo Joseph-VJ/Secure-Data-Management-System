@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+        <p class="subtitle">System-wide monitoring and management</p>
+    </div>
+    
+    <!-- System Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card stat-primary">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-info">
+            <div class="stat-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ total_files }}</h3>
+                <p>Encrypted Files</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">
+                <i class="fas fa-virus"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ total_scans }}</h3>
+                <p>Total Scans</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-danger">
+            <div class="stat-icon">
+                <i class="fas fa-skull-crossbones"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ malicious_files }}</h3>
+                <p>Malicious Detected</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-warning">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ suspicious_files }}</h3>
+                <p>Suspicious Files</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2><i class="fas fa-bolt"></i> Admin Actions</h2>
+        <div class="action-cards">
+            <a href="{{ url_for('main.admin_users') }}" class="action-card">
+                <i class="fas fa-users fa-2x"></i>
+                <h3>Manage Users</h3>
+                <p>View and manage user accounts</p>
+            </a>
+            
+            <a href="{{ url_for('main.admin_backup') }}" class="action-card">
+                <i class="fas fa-download fa-2x"></i>
+                <h3>Backup System</h3>
+                <p>Export database and files</p>
+            </a>
+            
+            <a href="{{ url_for('main.threat_log') }}" class="action-card">
+                <i class="fas fa-exclamation-triangle fa-2x"></i>
+                <h3>All Threats</h3>
+                <p>System-wide threat log</p>
+            </a>
+            
+            <a href="{{ url_for('main.user_activity') }}" class="action-card">
+                <i class="fas fa-history fa-2x"></i>
+                <h3>All Activity</h3>
+                <p>Complete audit trail</p>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Threats -->
+    {% if recent_threats %}
+    <div class="section">
+        <h2><i class="fas fa-exclamation-triangle"></i> Recent Threat Detections</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Filename</th>
+                        <th>Threat Level</th>
+                        <th>Detection Ratio</th>
+                        <th>Scan Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for threat in recent_threats %}
+                    <tr>
+                        <td>{{ threat.user.username }}</td>
+                        <td><i class="fas fa-file"></i> {{ threat.filename }}</td>
+                        <td>
+                            <span class="badge badge-{{ 'danger' if threat.threat_level == 'malicious' else 'warning' if threat.threat_level == 'suspicious' else 'success' }}">
+                                {{ threat.threat_level.upper() }}
+                            </span>
+                        </td>
+                        <td>{{ threat.detection_ratio }}</td>
+                        <td>{{ threat.scan_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Recent Activity -->
+    <div class="section">
+        <h2><i class="fas fa-history"></i> Recent System Activity</h2>
+        <div class="activity-list">
+            {% for activity in recent_activities %}
+            <div class="activity-item severity-{{ activity.severity }}">
+                <div class="activity-icon">
+                    <i class="fas fa-{% if activity.activity_type == 'login' %}sign-in-alt{% elif activity.activity_type == 'logout' %}sign-out-alt{% elif activity.activity_type == 'file_scan' %}virus{% elif activity.activity_type == 'file_encrypt' %}lock{% elif activity.activity_type == 'admin_action' %}user-shield{% else %}circle{% endif %}"></i>
+                </div>
+                <div class="activity-content">
+                    <p class="activity-description"><strong>{{ activity.user.username }}:</strong> {{ activity.description }}</p>
+                    <p class="activity-meta">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M:%S') }} | {{ activity.ip_address }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- User Overview -->
+    <div class="section">
+        <h2><i class="fas fa-users"></i> User Overview</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Last Login</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td><i class="fas fa-user"></i> {{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge badge-{{ 'danger' if user.role.name == 'admin' else 'info' }}">
+                                {{ user.role.name.upper() if user.role else 'N/A' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-{{ 'success' if user.is_active else 'secondary' }}">
+                                {{ 'Active' if user.is_active else 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'N/A' }}</td>
+                        <td>{{ user.last_login.strftime('%Y-%m-%d %H:%M') if user.last_login else 'Never' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

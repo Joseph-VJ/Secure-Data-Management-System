@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}File Scanner - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-virus"></i> File Scanner</h1>
+        <p class="subtitle">Scan files for malware and threats using VirusTotal API</p>
+    </div>
+    
+    <!-- Info Box -->
+    <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <div>
+            <h3>How it works:</h3>
+            <ul>
+                <li>Upload files up to 300MB for scanning</li>
+                <li>Files are analyzed by 70+ antivirus engines via VirusTotal</li>
+                <li>Large files (>32MB) use specialized upload handling</li>
+                <li>Results show detection ratio and detailed engine reports</li>
+                <li>Scans are logged in your Threat Log for future reference</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Upload Form -->
+    <div class="card">
+        <h2><i class="fas fa-upload"></i> Upload File to Scan</h2>
+        
+        <form method="POST" enctype="multipart/form-data" id="scanForm">
+            {{ form.hidden_tag() }}
+            
+            <div class="file-upload-area" id="fileUploadArea">
+                <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                <p>Drag & drop file here or click to browse</p>
+                <p class="file-info">Maximum file size: 300MB</p>
+                {{ form.file(class="file-input", id="fileInput") }}
+                <div id="fileName" class="file-name"></div>
+            </div>
+            
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar" id="progressBar">
+                    <span id="progressText">0%</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-lg" id="scanButton">
+                <i class="fas fa-search"></i> Scan File
+            </button>
+        </form>
+    </div>
+    
+    <!-- Scan Results -->
+    {% if scan_results %}
+    <div class="card scan-results">
+        <h2><i class="fas fa-chart-bar"></i> Scan Results: {{ filename }}</h2>
+        
+        {% if scan_results.error %}
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i>
+            <strong>Error:</strong> {{ scan_results.error }}
+            {% if scan_results.message %}
+            <br>{{ scan_results.message }}
+            {% endif %}
+        </div>
+        {% else %}
+        
+        <!-- Threat Level -->
+        <div class="threat-level threat-{{ scan_results.threat_level }}">
+            <i class="fas fa-{% if scan_results.threat_level == 'malicious' %}skull-crossbones{% elif scan_results.threat_level == 'suspicious' %}exclamation-triangle{% else %}check-circle{% endif %} fa-3x"></i>
+            <h3>{{ scan_results.threat_level.upper() }}</h3>
+            <p>Detection Ratio: {{ scan_results.detection_ratio }}</p>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="scan-stats">
+            <div class="stat-item stat-danger">
+                <h4>{{ scan_results.stats.malicious }}</h4>
+                <p>Malicious</p>
+            </div>
+            <div class="stat-item stat-warning">
+                <h4>{{ scan_results.stats.suspicious }}</h4>
+                <p>Suspicious</p>
+            </div>
+            <div class="stat-item stat-success">
+                <h4>{{ scan_results.stats.harmless }}</h4>
+                <p>Harmless</p>
+            </div>
+            <div class="stat-item stat-info">
+                <h4>{{ scan_results.stats.undetected }}</h4>
+                <p>Undetected</p>
+            </div>
+        </div>
+        
+        <!-- Detailed Engine Results -->
+        {% if scan_results.engine_results %}
+        <div class="engine-results">
+            <h3><i class="fas fa-microscope"></i> Detection Details (Top 10 Engines)</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Antivirus Engine</th>
+                        <th>Category</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in scan_results.engine_results %}
+                    <tr>
+                        <td><strong>{{ result.engine }}</strong></td>
+                        <td>
+                            <span class="badge badge-{{ 'danger' if result.category == 'malicious' else 'warning' }}">
+                                {{ result.category }}
+                            </span>
+                        </td>
+                        <td>{{ result.result }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
+        <div class="scan-date">
+            <i class="fas fa-clock"></i> Scanned: {{ scan_results.scan_date }}
+        </div>
+        
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// File upload with drag & drop
+const fileUploadArea = document.getElementById('fileUploadArea');
+const fileInput = document.getElementById('fileInput');
+const fileName = document.getElementById('fileName');
+const scanForm = document.getElementById('scanForm');
+const progressContainer = document.getElementById('progressContainer');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+
+// Drag and drop handlers
+fileUploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    fileUploadArea.classList.add('drag-over');
+});
+
+fileUploadArea.addEventListener('dragleave', () => {
+    fileUploadArea.classList.remove('drag-over');
+});
+
+fileUploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fileUploadArea.classList.remove('drag-over');
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        displayFileName(files[0]);
+    }
+});
+
+fileUploadArea.addEventListener('click', () => {
+    fileInput.click();
+});
+
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+        displayFileName(e.target.files[0]);
+    }
+});
+
+function displayFileName(file) {
+    const size = (file.size / (1024 * 1024)).toFixed(2);
+    fileName.innerHTML = `
+        <i class="fas fa-file"></i> 
+        <strong>${file.name}</strong> 
+        (${size} MB)
+    `;
+    fileName.style.display = 'block';
+}
+
+// Form submission with progress (simulated for demo)
+scanForm.addEventListener('submit', (e) => {
+    if (fileInput.files.length > 0) {
+        progressContainer.style.display = 'block';
+        
+        // Simulate upload progress (actual upload happens via form submit)
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += 5;
+            if (progress >= 90) {
+                clearInterval(interval);
+                progressText.textContent = 'Analyzing...';
+            } else {
+                progressBar.style.width = progress + '%';
+                progressText.textContent = progress + '%';
+            }
+        }, 100);
+    }
+});
+</script>
+{% endblock %}

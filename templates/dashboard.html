@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="page-header">
+        <h1><i class="fas fa-dashboard"></i> User Dashboard</h1>
+        <p class="subtitle">Welcome back, {{ current_user.full_name }}!</p>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-primary">
+            <div class="stat-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ encrypted_files_count }}</h3>
+                <p>Encrypted Files</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-info">
+            <div class="stat-icon">
+                <i class="fas fa-virus"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ threat_scans_count }}</h3>
+                <p>Files Scanned</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Active</h3>
+                <p>Account Status</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-warning">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ current_user.last_login.strftime('%m/%d') if current_user.last_login else 'Today' }}</h3>
+                <p>Last Login</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+        <div class="action-cards">
+            <a href="{{ url_for('main.file_scanner') }}" class="action-card">
+                <i class="fas fa-virus fa-2x"></i>
+                <h3>Scan File</h3>
+                <p>Check files for threats with VirusTotal</p>
+            </a>
+            
+            <a href="{{ url_for('main.secure_vault') }}" class="action-card">
+                <i class="fas fa-lock fa-2x"></i>
+                <h3>Encrypt File</h3>
+                <p>Secure your files with AES-256 encryption</p>
+            </a>
+            
+            <a href="{{ url_for('main.threat_log') }}" class="action-card">
+                <i class="fas fa-exclamation-triangle fa-2x"></i>
+                <h3>View Threats</h3>
+                <p>See detected security threats</p>
+            </a>
+            
+            <a href="{{ url_for('main.vulnerabilities_demo') }}" class="action-card">
+                <i class="fas fa-bug fa-2x"></i>
+                <h3>Learn Security</h3>
+                <p>Interactive vulnerability demonstrations</p>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Threats -->
+    {% if recent_threats %}
+    <div class="section">
+        <h2><i class="fas fa-exclamation-triangle"></i> Recent Threat Detections</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Threat Level</th>
+                        <th>Detection Ratio</th>
+                        <th>Scan Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for threat in recent_threats %}
+                    <tr>
+                        <td><i class="fas fa-file"></i> {{ threat.filename }}</td>
+                        <td>
+                            <span class="badge badge-{{ 'danger' if threat.threat_level == 'malicious' else 'warning' if threat.threat_level == 'suspicious' else 'success' }}">
+                                {{ threat.threat_level.upper() }}
+                            </span>
+                        </td>
+                        <td>{{ threat.detection_ratio }}</td>
+                        <td>{{ threat.scan_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Recent Activity -->
+    <div class="section">
+        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+        <div class="activity-list">
+            {% for activity in recent_activities %}
+            <div class="activity-item severity-{{ activity.severity }}">
+                <div class="activity-icon">
+                    <i class="fas fa-{% if activity.activity_type == 'login' %}sign-in-alt{% elif activity.activity_type == 'logout' %}sign-out-alt{% elif activity.activity_type == 'file_scan' %}virus{% elif activity.activity_type == 'file_encrypt' %}lock{% else %}circle{% endif %}"></i>
+                </div>
+                <div class="activity-content">
+                    <p class="activity-description">{{ activity.description }}</p>
+                    <p class="activity-meta">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M:%S') }} | {{ activity.ip_address }}</p>
+                </div>
+            </div>
+            {% else %}
+            <p class="no-data">No recent activity</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

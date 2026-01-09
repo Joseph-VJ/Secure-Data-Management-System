@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}User Activity - CyberShield Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-history"></i> User Activity Log</h1>
+        <p class="subtitle">Audit trail of all user actions</p>
+    </div>
+    
+    {% if activities %}
+    <div class="card">
+        <div class="activity-list">
+            {% for activity in activities %}
+            <div class="activity-item severity-{{ activity.severity }}">
+                <div class="activity-icon">
+                    <i class="fas fa-{% if activity.activity_type == 'login' %}sign-in-alt{% elif activity.activity_type == 'logout' %}sign-out-alt{% elif activity.activity_type == 'file_scan' %}virus{% elif activity.activity_type == 'file_encrypt' %}lock{% elif activity.activity_type == 'file_decrypt' %}unlock{% elif activity.activity_type == 'file_delete' %}trash{% elif activity.activity_type == 'admin_action' %}user-shield{% else %}circle{% endif %}"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-header">
+                        <span class="activity-type">{{ activity.activity_type.replace('_', ' ').title() }}</span>
+                        <span class="badge badge-{{ 'danger' if activity.severity == 'critical' else 'warning' if activity.severity == 'warning' else 'info' }}">
+                            {{ activity.severity.upper() }}
+                        </span>
+                    </div>
+                    <p class="activity-description">{{ activity.description }}</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> {{ activity.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                        <span><i class="fas fa-network-wired"></i> {{ activity.ip_address }}</span>
+                        {% if current_user.is_admin() %}
+                        <span><i class="fas fa-user"></i> {{ activity.user.username }}</span>
+                        {% endif %}
+                    </div>
+                    {% if activity.user_agent %}
+                    <p class="user-agent"><i class="fas fa-desktop"></i> {{ activity.user_agent[:100] }}...</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="card">
+        <p class="no-data"><i class="fas fa-info-circle"></i> No activity recorded yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
