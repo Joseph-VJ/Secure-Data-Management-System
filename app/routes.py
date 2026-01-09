@@ -20,13 +20,19 @@ from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.utils import secure_filename
 from sqlalchemy import desc
 
+# Application imports
 from app import db
 from app.models import User, Role, UserActivity, EncryptedFile, ThreatDetection
 from app.forms import (RegistrationForm, LoginForm, FileUploadForm, EncryptionForm, 
                        DecryptionForm, UserManagementForm, InputValidationTestForm)
+
+# Utility imports
 from app.utils import (encrypt_file_chunked, decrypt_file_chunked, scan_file_virustotal,
                       compute_file_hash, sanitize_input, check_suspicious_patterns,
                       validate_filename, logger)
+from app.utils.filesystem import (get_encrypted_file_dir, get_temp_file_dir,
+                                 get_encrypted_file_path, get_temp_file_path,
+                                 get_backup_path)
 
 # Create Blueprint
 main = Blueprint('main', __name__)
@@ -113,10 +119,8 @@ def register():
         db.session.add(user)
         db.session.commit()
         
-        # Create user's encrypted files directory - use absolute path
-        app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        user_dir = os.path.join(app_root, 'uploads', 'encrypted', str(user.id))
-        os.makedirs(user_dir, exist_ok=True)
+        # Create user's encrypted files directory
+        get_encrypted_file_dir(user.id)
         
         logger.info(f"New user registered: {user.username} ({user.email})")
         
@@ -273,12 +277,8 @@ def file_scanner():
             flash('Invalid filename. Please use only letters, numbers, and basic punctuation.', 'danger')
             return redirect(url_for('main.file_scanner'))
         
-        # Save file temporarily - use absolute path
-        app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        temp_dir = os.path.join(app_root, 'uploads', 'original')
-        os.makedirs(temp_dir, exist_ok=True)
-        
-        temp_path = os.path.join(temp_dir, f"{current_user.id}_{filename}")
+        # Save file temporarily
+        temp_path = get_temp_file_path(filename, current_user.id)
         file.save(temp_path)
         
         try:
@@ -381,14 +381,8 @@ def encrypt_file():
             flash('Invalid filename.', 'danger')
             return redirect(url_for('main.secure_vault'))
         
-        # Save temporary file - use absolute path based on app root
-        app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        upload_folder = os.path.join(app_root, 'uploads')
-        
-        temp_dir = os.path.join(upload_folder, 'original')
-        os.makedirs(temp_dir, exist_ok=True)
-        temp_path = os.path.join(temp_dir, f"{current_user.id}_{filename}")
-        
+        # Save temporary file
+        temp_path = get_temp_file_path(filename, current_user.id)
         file.save(temp_path)
         
         try:
@@ -407,14 +401,10 @@ def encrypt_file():
             # Generate unique encrypted filename
             encrypted_filename = f"{current_user.id}_{datetime.utcnow().timestamp()}_{filename}.enc"
             
-            # User's encrypted files directory
-            user_dir = os.path.join(upload_folder, 'encrypted', str(current_user.id))
-            os.makedirs(user_dir, exist_ok=True)
-            
-            encrypted_path = os.path.join(user_dir, encrypted_filename)
-            
             # Encrypt file (chunked for large files)
+            encrypted_path = get_encrypted_file_path(current_user.id, encrypted_filename)
             logger.info(f"Encrypting file: {filename} ({file_size} bytes)")
+
             salt, nonce = encrypt_file_chunked(temp_path, encrypted_path, passphrase)
             
             encrypted_size = os.path.getsize(encrypted_path)
@@ -485,18 +475,10 @@ def decrypt_file(file_id):
             return redirect(url_for('main.secure_vault'))
         passphrase = form.passphrase.data
     
-    # Paths - use absolute path based on app root
-    app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    upload_folder = os.path.join(app_root, 'uploads')
-    
-    encrypted_path = os.path.join(upload_folder, 'encrypted', 
-                                 str(current_user.id), encrypted_file.encrypted_filename)
-    
-    temp_dir = os.path.join(upload_folder, 'original')
-    os.makedirs(temp_dir, exist_ok=True)
-    decrypted_path = os.path.join(temp_dir, f"decrypted_{current_user.id}_{encrypted_file.original_filename}")
-    
     # Decrypt file
+    encrypted_path = get_encrypted_file_path(current_user.id, encrypted_file.encrypted_filename)
+    decrypted_path = get_temp_file_path(f"decrypted_{current_user.id}_{encrypted_file.original_filename}")
+
     logger.info(f"Decrypting file: {encrypted_file.original_filename}")
     success = decrypt_file_chunked(encrypted_path, decrypted_path, passphrase)
     
@@ -526,10 +508,8 @@ def delete_encrypted_file(file_id):
         flash('Access denied.', 'danger')
         return redirect(url_for('main.secure_vault'))
     
-    # Delete file from disk - use absolute path
-    app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    file_path = os.path.join(app_root, 'uploads', 'encrypted', 
-                            str(current_user.id), encrypted_file.encrypted_filename)
+    # Delete file from disk
+    file_path = get_encrypted_file_path(current_user.id, encrypted_file.encrypted_filename)
     
     if os.path.exists(file_path):
         os.remove(file_path)
@@ -673,9 +653,8 @@ def manage_user():
             flash(f'User {user.username} changed to regular user.', 'success')
         
         elif action == 'delete':
-            # Delete user's files - use absolute path
-            app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            user_dir = os.path.join(app_root, 'uploads', 'encrypted', str(user.id))
+            # Delete user's files
+            user_dir = get_encrypted_file_dir(user.id)
             if os.path.exists(user_dir):
                 shutil.rmtree(user_dir)
             
@@ -741,9 +720,9 @@ def admin_backup():
                 'scan_date': threat.scan_date.isoformat() if threat.scan_date else None
             })
         
-        # Save to temp file - use absolute path
-        app_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        backup_path = os.path.join(app_root, 'uploads', f'backup_{datetime.utcnow().timestamp()}.json')
+        # Save to temp file
+        backup_filename = f'backup_{datetime.utcnow().timestamp()}.json'
+        backup_path = get_backup_path(backup_filename)
         
         with open(backup_path, 'w') as f:
             json.dump(backup_data, f, indent=2)

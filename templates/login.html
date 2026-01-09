@@ -30,7 +30,14 @@
                 <label for="password">
                     <i class="fas fa-lock"></i> Password
                 </label>
-                {{ form.password(class="form-control", placeholder="Enter your password") }}
+                <div style="position: relative;">
+                    {{ form.password(class="form-control", placeholder="Enter your password", id="password", style="padding-right: 40px;") }}
+                    <button type="button" onclick="togglePassword('password', 'toggleIcon')"
+                            style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--gray-500); padding: 5px; z-index: 10;"
+                            aria-label="Toggle password visibility">
+                        <i id="toggleIcon" class="fas fa-eye"></i>
+                    </button>
+                </div>
                 {% if form.password.errors %}
                     <span class="error">{{ form.password.errors[0] }}</span>
                 {% endif %}
@@ -61,4 +68,23 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePassword(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
 {% endblock %}

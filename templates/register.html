@@ -49,7 +49,14 @@
                 <label for="password">
                     <i class="fas fa-lock"></i> Password
                 </label>
-                {{ form.password(class="form-control", placeholder="Create a strong password", id="password") }}
+                <div style="position: relative;">
+                    {{ form.password(class="form-control", placeholder="Create a strong password", id="password", style="padding-right: 40px;") }}
+                    <button type="button" onclick="togglePassword('password', 'toggleIcon')"
+                            style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--gray-500); padding: 5px; z-index: 10;"
+                            aria-label="Toggle password visibility">
+                        <i id="toggleIcon" class="fas fa-eye"></i>
+                    </button>
+                </div>
                 {% if form.password.errors %}
                     <span class="error">{{ form.password.errors[0] }}</span>
                 {% endif %}
@@ -70,7 +77,14 @@
                 <label for="confirm_password">
                     <i class="fas fa-lock"></i> Confirm Password
                 </label>
-                {{ form.confirm_password(class="form-control", placeholder="Re-enter your password") }}
+                <div style="position: relative;">
+                    {{ form.confirm_password(class="form-control", placeholder="Re-enter your password", id="confirm_password", style="padding-right: 40px;") }}
+                    <button type="button" onclick="togglePassword('confirm_password', 'toggleIconConfirm')"
+                            style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--gray-500); padding: 5px; z-index: 10;"
+                            aria-label="Toggle confirm password visibility">
+                        <i id="toggleIconConfirm" class="fas fa-eye"></i>
+                    </button>
+                </div>
                 {% if form.confirm_password.errors %}
                     <span class="error">{{ form.confirm_password.errors[0] }}</span>
                 {% endif %}
@@ -88,6 +102,21 @@
 </div>
 
 <script>
+function togglePassword(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+
 // Real-time password strength indicator
 document.getElementById('password').addEventListener('input', function(e) {
     const password = e.target.value;
