@@ -1,0 +1,14 @@
+2026-01-09 11:23:15,219 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.2:5000
+2026-01-09 11:23:15,219 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 11:23:15,220 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 11:23:16,054 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 11:23:16,055 - werkzeug - INFO -  * Debugger PIN: 132-491-319
+2026-01-09 11:23:25,401 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 11:23:25] "GET /login HTTP/1.1" 200 -
+2026-01-09 11:23:25,408 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 11:23:25] "GET /login HTTP/1.1" 200 -
+2026-01-09 11:23:25,414 - CyberShield - INFO - LOGIN ATTEMPT - Email: admin@cybershield.local, Form Valid: True
+2026-01-09 11:23:25,924 - CyberShield - INFO - User found: True, Password check: True
+2026-01-09 11:23:26,443 - CyberShield - INFO - ✓ LOGIN SUCCESSFUL: admin
+2026-01-09 11:23:26,444 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 11:23:26] "[32mPOST /login HTTP/1.1[0m" 302 -
